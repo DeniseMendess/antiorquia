@@ -1,0 +1,76 @@
+LoginRequest:
+  type: object
+  required:
+    - email
+    - password
+  properties:
+    email:
+      type: string
+      format: email
+      example: admin@gmail.com
+    password:
+      type: string
+      format: password
+      example: StrongPassword123!
+
+RefreshTokenRequest:
+  type: object
+  required:
+    - refreshToken
+  properties:
+    refreshToken:
+      type: string
+      description: Token de atualização emitido durante a autenticação.
+
+AuthResponse:
+  type: object
+  required:
+    - accessToken
+    - refreshToken
+    - tokenType
+    - expiresIn
+    - user
+  properties:
+    accessToken:
+      type: string
+      description: Token JWT utilizado para aceder aos recursos protegidos.
+
+    refreshToken:
+      type: string
+      description: Token utilizado para renovar a autenticação
+
+    tokenType:
+      type: string
+      example: Bearer
+
+    expiresIn:
+      type: integer
+      description: Tempo de expiração do token de acesso em segundos
+      example: 900
+    user:
+      $ref: "#/AuthenticatedUser"
+
+AuthenticatedUser:
+  type: object
+  required:
+    - id
+    - name
+    - email
+    - role
+  properties:
+    id:
+      type: integer
+      example: 1
+
+    name:
+      type: string
+      example: Administrador
+
+    email:
+      type: string
+      format: email
+      example: admin@gmail.com
+
+    role:
+      type: string
+      example: administrador

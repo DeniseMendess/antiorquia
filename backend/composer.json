@@ -1,0 +1,19 @@
+{
+    "name": "antiorquia/igreja",
+    "description": "Sitema de gestão da Igreja Antiorquia",
+    "type": "project",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "denisemendesjanota@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.4"
+    }
+}

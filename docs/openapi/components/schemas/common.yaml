@@ -1,0 +1,23 @@
+ErrorResponse:
+  type: object
+  required:
+    - success
+    - message
+  properties:
+    success:
+      type: boolean
+      example: false
+    message:
+      type: string
+      example: E-mail ou senha inválidos
+    errors:
+      type: array
+      items:
+        type: object
+        properties:
+          field:
+            type: string
+            example: email
+          message:
+            type: string
+            example: O endereço de e-mail é inválido

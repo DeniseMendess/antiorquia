@@ -1,0 +1,69 @@
+openapi: 3.1.2
+
+info:
+  title: API do Sistema de Gestão da Igreja
+  description: |
+    API REST para a gestão de membros da igreja, departamentos, eventos, utilizadores e actividades financeiras.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Servidor de desenvolvimento local
+
+tags:
+  - name: Autenticação
+    description: Autenticação e gestão de acesso
+
+  - name: Utilizadores
+    description: Gestão de utilizadores
+
+  - name: Membros
+    description: Gestão dos membros da igreja
+
+  - name: Departamentos
+    description: Gestão de departamentos
+
+  - name: Eventos
+    description: Gestão de eventos e presenças
+
+  - name: Finanças
+    description: Gestão financeira
+
+  - name: Relatórios
+    description: Relatórios de gestão
+
+paths:
+  # Autenticação
+  /auth/login:
+    $ref: "./paths/authentication.yaml#/login"
+
+  /auth/refresh:
+    $ref: "./paths/authentication.yaml#/refresh"
+
+  /auth/logout:
+    $ref: "./paths/authentication.yaml#/logout"
+
+  /auth/me:
+    $ref: "./paths/authentication.yaml#/me"
+
+components:
+  schemas:
+    # Autenticação
+    LoginRequest:
+      $ref: "./components/schemas/authentication.yaml#/LoginRequest"
+
+    RefreshTokenRequest:
+      $ref: "./components/schemas/authentication.yaml#/RefreshTokenRequest"
+
+    AuthResponse:
+      $ref: "./components/schemas/authentication.yaml#/AuthResponse"
+
+    AuthenticatedUser:
+      $ref: "./components/schemas/authentication.yaml#/AuthenticatedUser"
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Introduza o seu código de acesso JWT.
